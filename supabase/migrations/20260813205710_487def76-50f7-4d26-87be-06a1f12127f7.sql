@@ -1,0 +1,4 @@
+CREATE POLICY "Deny public select on apks bucket" ON storage.objects AS RESTRICTIVE FOR SELECT TO anon, authenticated USING (bucket_id <> 'apks');
+CREATE POLICY "Deny public insert on apks bucket" ON storage.objects AS RESTRICTIVE FOR INSERT TO anon, authenticated WITH CHECK (bucket_id <> 'apks');
+CREATE POLICY "Deny public update on apks bucket" ON storage.objects AS RESTRICTIVE FOR UPDATE TO anon, authenticated USING (bucket_id <> 'apks') WITH CHECK (bucket_id <> 'apks');
+CREATE POLICY "Deny public delete on apks bucket" ON storage.objects AS RESTRICTIVE FOR DELETE TO anon, authenticated USING (bucket_id <> 'apks');

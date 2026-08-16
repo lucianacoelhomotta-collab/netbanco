@@ -1,0 +1,12 @@
+REVOKE ALL ON public.visits FROM anon, authenticated;
+REVOKE ALL ON public.downloads FROM anon, authenticated;
+REVOKE ALL ON public.apks FROM anon, authenticated;
+GRANT ALL ON public.visits TO service_role;
+GRANT ALL ON public.downloads TO service_role;
+GRANT ALL ON public.apks TO service_role;
+ALTER TABLE public.visits ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.downloads ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.apks ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Deny public access to visits" ON public.visits AS RESTRICTIVE FOR ALL TO anon, authenticated USING (false) WITH CHECK (false);
+CREATE POLICY "Deny public access to downloads" ON public.downloads AS RESTRICTIVE FOR ALL TO anon, authenticated USING (false) WITH CHECK (false);
+CREATE POLICY "Deny public access to apks" ON public.apks AS RESTRICTIVE FOR ALL TO anon, authenticated USING (false) WITH CHECK (false);
